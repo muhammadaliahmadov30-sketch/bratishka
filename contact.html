@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aloqa — Ali Karimov</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span>AK</span> Ali Karimov</a>
+      <button class="burger" id="burger" aria-label="Menyu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="about.html">Men haqimda</a></li>
+        <li><a href="projects.html">Loyihalar</a></li>
+        <li><a href="contact.html">Aloqa</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section style="padding-bottom: 10px">
+      <span class="eyebrow">Aloqa</span>
+      <h1 style="font-size: 36px">Keling, <span class="grad">gaplashamiz</span></h1>
+      <p class="section-sub" style="margin-top: 12px">Savolingiz yoki taklifingiz bo'lsa, pastdagi forma orqali yozing.</p>
+    </section>
+
+    <section>
+      <div class="grid-2">
+
+        <!-- Forma -->
+        <div class="card">
+          <h3 style="margin-bottom: 16px">Xabar yuborish</h3>
+          <form id="contactForm">
+            <div class="form-field">
+              <label for="name">Ismingiz</label>
+              <input type="text" id="name" placeholder="Masalan: Aziza">
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="siz@example.com">
+            </div>
+            <div class="form-field">
+              <label for="message">Xabar</label>
+              <textarea id="message" rows="4" placeholder="Xabaringizni yozing..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Yuborish</button>
+            <p class="form-msg" id="formMsg"></p>
+          </form>
+        </div>
+
+        <!-- Bog'lanish ma'lumotlari -->
+        <div class="card">
+          <h3 style="margin-bottom: 10px">Bog'lanish</h3>
+          <div class="contact-item">
+            <span>📧</span>
+            <div>
+              <div style="color: var(--muted); font-size: 13px">Email</div>
+              <a href="mailto:ali@example.com">ali@example.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span>✈️</span>
+            <div>
+              <div style="color: var(--muted); font-size: 13px">Telegram</div>
+              <a href="https://t.me/username">@username</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span>🐙</span>
+            <div>
+              <div style="color: var(--muted); font-size: 13px">GitHub</div>
+              <a href="https://github.com/">github.com/username</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span>📍</span>
+            <div>
+              <div style="color: var(--muted); font-size: 13px">Manzil</div>
+              <div>Toshkent, O'zbekiston</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Ali Karimov · Navi bilan yasalgan</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
