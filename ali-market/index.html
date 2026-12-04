@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALI — onlayn market</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='14' fill='%237c3aed'/><path d='M14 19h20l-2 18H16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="hdr-inner">
+    <a href="#" class="logo" data-go="home" aria-label="ALI bosh sahifa">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#a855f7"/>
+            <stop offset="1" stop-color="#5b21b6"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="46" height="46" rx="14" fill="url(#logoGrad)"/>
+        <path d="M15 19h18l-1.7 18.2a3 3 0 0 1-3 2.8H19.7a3 3 0 0 1-3-2.8L15 19Z" fill="#fff"/>
+        <path d="M19.5 20.5v-3.2a4.5 4.5 0 0 1 9 0v3.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="33.5" cy="14.5" r="3.4" fill="#facc15"/>
+      </svg>
+      <span class="logo-word">ALI</span>
+    </a>
+
+    <div class="cat-wrap">
+      <button class="btn-cat" id="catalogBtn">☰ Katalog</button>
+      <div class="cat-menu" id="catMenu" hidden>
+        <div class="cat-menu-head">Kategoriyalar</div>
+        <div class="cat-menu-list" id="catMenuList"></div>
+      </div>
+    </div>
+
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Mahsulot, kategoriya yoki sotuvchi..." autocomplete="off">
+      <button type="submit" aria-label="Qidirish">🔍</button>
+    </form>
+
+    <div class="hdr-actions">
+      <button class="act" id="addProductBtn"><span class="act-ico">➕</span><span class="act-txt">Sotuvchi</span></button>
+      <button class="act" id="ordersBtn"><span class="act-ico">📦</span><span class="act-txt">Buyurtmalar</span></button>
+      <button class="act" id="cartBtn"><span class="act-ico">🛒</span><span class="act-txt">Savat</span><span class="badge" id="cartCount">0</span></button>
+      <button class="act" id="userBtn"><span class="act-ico">👤</span><span class="act-txt" id="userLabel">Kirish</span></button>
+    </div>
+  </div>
+  <div class="catbar" id="catBar"></div>
+</header>
+
+<main class="main">
+
+  <!-- ================= BOSH SAHIFA ================= -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-txt">
+        <span class="tag">ALI Market · onlayn doʻkon</span>
+        <h1>Xarid ham oson,<br><span class="grad">sotish ham oson</span></h1>
+        <p>Minglab tovar bir joyda. Akkaunt yarating, savatga soling, buyurtma bering — yoki oʻz tovaringizni rasm bilan qoʻshib, sotuvchi boʻling.</p>
+        <div class="hero-btns">
+          <button class="btn primary" id="heroShop">Xaridni boshlash</button>
+          <button class="btn ghost" id="heroSell">Tovar qoʻshish</button>
+        </div>
+        <div class="hero-chips">
+          <span>🚚 Tez yetkazib berish</span>
+          <span>💳 Boʻlib toʻlash</span>
+          <span>🔒 Xavfsiz xarid</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob"></div>
+        <div class="hero-card c1">🎧</div>
+        <div class="hero-card c2">📱</div>
+        <div class="hero-card c3">👟</div>
+      </div>
+    </div>
+
+    <div class="stats" id="statsBar"></div>
+
+    <div class="sec-head">
+      <h2 id="gridTitle">Ommabop mahsulotlar</h2>
+      <select id="sortSel" aria-label="Saralash">
+        <option value="new">Yangi kelganlar</option>
+        <option value="cheap">Arzon narx</option>
+        <option value="expensive">Qimmat narx</option>
+        <option value="sold">Koʻp sotilgan</option>
+      </select>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+    <p class="empty" id="gridEmpty" hidden>😕 Hech narsa topilmadi. Boshqa soʻz bilan qidirib koʻring.</p>
+  </section>
+
+  <!-- ================= SAVAT ================= -->
+  <section class="view" id="view-cart" hidden>
+    <h2 class="page-title">🛒 Savat</h2>
+    <div class="cart-wrap">
+      <div id="cartList" class="cart-list"></div>
+      <aside class="cart-side">
+        <h3>Buyurtma</h3>
+        <div class="row"><span>Mahsulotlar</span><b id="coCount">0</b></div>
+        <div class="row"><span>Yetkazib berish</span><b class="free">Bepul</b></div>
+        <div class="row total"><span>Jami</span><b id="coTotal">0 soʻm</b></div>
+        <label class="fld">Manzil
+          <input id="coAddress" placeholder="Toshkent, Chilonzor 5-kvartal">
+        </label>
+        <label class="fld">Telefon
+          <input id="coPhone" placeholder="+998 90 123 45 67">
+        </label>
+        <button class="btn primary wide" id="checkoutBtn">Buyurtmani tasdiqlash</button>
+        <p class="hint">Bu oʻquv loyihasi: pul yechilmaydi, buyurtma faqat shu brauzerda saqlanadi.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= BUYURTMALAR ================= -->
+  <section class="view" id="view-orders" hidden>
+    <h2 class="page-title">📦 Mening buyurtmalarim</h2>
+    <div id="ordersList" class="orders-list"></div>
+  </section>
+
+  <!-- ================= TOVAR QOʻSHISH ================= -->
+  <section class="view" id="view-add" hidden>
+    <h2 class="page-title">➕ Tovar qoʻshish</h2>
+    <form class="form-card" id="addForm" novalidate>
+      <label class="fld">Tovar nomi
+        <input id="pTitle" required maxlength="60" placeholder="Masalan: Simsiz quloqchin">
+      </label>
+      <div class="row2">
+        <label class="fld">Narxi (soʻm)
+          <input id="pPrice" type="number" min="1000" step="1000" required placeholder="250000">
+        </label>
+        <label class="fld">Kategoriya
+          <select id="pCat"></select>
+        </label>
+      </div>
+      <label class="fld">Taʼrifi
+        <textarea id="pDesc" rows="3" maxlength="300" placeholder="Qisqa taʼrif: nima uchun yaxshi..."></textarea>
+      </label>
+      <label class="fld">Rasm (telefon yoki kompyuterdan)
+        <input id="pImg" type="file" accept="image/*">
+      </label>
+      <div class="preview" id="pPreview">Rasm tanlamasangiz, biz chiroyli fon qoʻyamiz 🎨</div>
+      <button class="btn primary wide" type="submit">Tovarni joylash</button>
+    </form>
+  </section>
+
+  <!-- ================= PROFIL ================= -->
+  <section class="view" id="view-profile" hidden>
+    <h2 class="page-title">👤 Mening profilim</h2>
+    <div class="profile-card">
+      <div class="avatar" id="pfAvatar">A</div>
+      <div class="pf-info">
+        <h3 id="pfName">—</h3>
+        <p id="pfPhone" class="muted">—</p>
+        <div class="pf-btns">
+          <button class="btn ghost" id="pfAdd">➕ Tovar qoʻshish</button>
+          <button class="btn ghost" id="pfOrders">📦 Buyurtmalarim</button>
+          <button class="btn danger" id="logoutBtn">Chiqish</button>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub-title">Men qoʻshgan tovarlar</h3>
+    <div class="grid" id="myProducts"></div>
+    <p class="empty" id="myEmpty" hidden>Siz hali tovar qoʻshmagansiz. «Tovar qoʻshish» tugmasini bosing 🙂</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-inner">
+    <div>
+      <div class="logo small" data-go="home">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="14" fill="#7c3aed"/>
+          <path d="M15 19h18l-1.7 18.2a3 3 0 0 1-3 2.8H19.7a3 3 0 0 1-3-2.8L15 19Z" fill="#fff"/>
+        </svg>
+        <span class="logo-word">ALI</span>
+      </div>
+      <p class="muted small-text">ALI — oʻquv loyihasi sifatida yasalgan onlayn market. Barcha tovarlar va buyurtmalar faqat shu brauzerda saqlanadi.</p>
+    </div>
+    <div class="foot-links">
+      <button data-go="home">Bosh sahifa</button>
+      <button data-go="cart">Savat</button>
+      <button data-go="orders">Buyurtmalar</button>
+      <button data-go="add">Tovar qoʻshish</button>
+    </div>
+  </div>
+  <div class="copy">© 2026 ALI Market · Navi bilan yasalgan</div>
+</footer>
+
+<!-- ================= MODAL: AKKAUNT ================= -->
+<div class="modal" id="authModal" hidden>
+  <div class="modal-box small">
+    <button class="modal-x" data-close="authModal">✕</button>
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Kirish</button>
+      <button class="tab" data-tab="reg">Roʻyxatdan oʻtish</button>
+    </div>
+
+    <form id="loginForm" class="tab-pane">
+      <label class="fld">Telefon
+        <input id="lgPhone" required placeholder="+998901234567">
+      </label>
+      <label class="fld">Parol
+        <input id="lgPass" type="password" required placeholder="••••">
+      </label>
+      <button class="btn primary wide" type="submit">Kirish</button>
+      <p class="hint">Akkauntingiz yoʻqmi? «Roʻyxatdan oʻtish» boʻlimiga oʻting.</p>
+    </form>
+
+    <form id="regForm" class="tab-pane" hidden>
+      <label class="fld">Ismingiz
+        <input id="rgName" required maxlength="24" placeholder="Ali">
+      </label>
+      <label class="fld">Telefon
+        <input id="rgPhone" required placeholder="+998901234567">
+      </label>
+      <label class="fld">Parol (kamida 4 belgi)
+        <input id="rgPass" type="password" required minlength="4" placeholder="••••">
+      </label>
+      <button class="btn primary wide" type="submit">Akkaunt yaratish</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= MODAL: TOVAR ================= -->
+<div class="modal" id="pModal" hidden>
+  <div class="modal-box product-modal">
+    <button class="modal-x" data-close="pModal">✕</button>
+    <div class="pm-body">
+      <img id="pmImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+      <div class="pm-info">
+        <span class="pm-cat" id="pmCat"></span>
+        <h2 id="pmTitle"></h2>
+        <div class="pm-meta">
+          <span id="pmRating">⭐ 4.8</span>
+          <span id="pmSold">🛍 0 ta sotilgan</span>
+        </div>
+        <div class="pm-price">
+          <b id="pmPrice"></b>
+          <s id="pmOld"></s>
+        </div>
+        <p id="pmDesc"></p>
+        <p class="pm-seller">Sotuvchi: <b id="pmSeller"></b></p>
+        <div class="pm-buy">
+          <div class="qty">
+            <button type="button" id="qtyMinus">−</button>
+            <span id="qtyVal">1</span>
+            <button type="button" id="qtyPlus">+</button>
+          </div>
+          <button class="btn primary" id="pmAdd">Savatga qoʻshish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
